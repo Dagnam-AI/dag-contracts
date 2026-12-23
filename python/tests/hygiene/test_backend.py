@@ -8,7 +8,7 @@ installed.
 from __future__ import annotations
 
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 import contextvars
 from decimal import Decimal
 from fractions import Fraction
@@ -63,7 +63,7 @@ class _CoreLimitError(ValueError):
 _LIMITS = ("MAX_TEXTS", "MAX_TEXT_CHARS", "MAX_TOTAL_CHARS", "MAX_COMPARISONS", "MAX_PAIRS")
 
 
-def _fake(api: int = 2, replace: dict[str, Any] | None = None) -> types.ModuleType:
+def _fake(api: int = 3, replace: dict[str, Any] | None = None) -> types.ModuleType:
     """A `dagnam_core` whose `hygiene` is what `_backend` requires: the contract's number, the
     three functions, the tables, the exception and this package's five limits."""
     core = types.ModuleType("dagnam_core")
@@ -166,7 +166,7 @@ def test_the_running_suite_is_on_the_backend_its_variable_asks_for() -> None:
     assert backend() == ("python" if pure else "rust")
 
 
-@pytest.mark.parametrize("api", [1, 3])
+@pytest.mark.parametrize("api", [1, 2, 4])  # 2: a core that cannot be handed `pair`
 def test_a_core_with_another_api_number_is_not_used(
     monkeypatch: pytest.MonkeyPatch, api: int
 ) -> None:
@@ -265,13 +265,13 @@ def test_minhash_signature_of_a_lone_surrogate_fails_as_the_reference_does(
 
 
 def test_compute_near_duplicates_comes_from_the_core(monkeypatch: pytest.MonkeyPatch) -> None:
-    seen: list[tuple[list[str], float]] = []
+    seen: list[tuple[list[str], float, object]] = []
 
     def near_duplicates(
-        texts: list[str], threshold: float
-    ) -> tuple[list[int], list[tuple[int, int, float]]]:
-        seen.append((texts, threshold))
-        return [1], [(0, 1, 0.95)]
+        texts: list[str], threshold: float, *, pair: Callable[[int, int, float], object]
+    ) -> tuple[list[int], list[object]]:
+        seen.append((texts, threshold, pair))
+        return [1], [pair(0, 1, 0.95)]
 
     _use(monkeypatch, near_duplicates=near_duplicates)
     rows = [{"t": "Hello, World!"}, {"t": "hello world"}, {"t": "other"}]
@@ -282,13 +282,13 @@ def test_compute_near_duplicates_comes_from_the_core(monkeypatch: pytest.MonkeyP
         duplicate_indices=[1],
         pairs=[NearDuplicatePair(0, 1, 0.95)],
     )
-    assert seen == [(["hello world", "hello world", "other"], 0.5)]
+    assert seen == [(["hello world", "hello world", "other"], 0.5, NearDuplicatePair)]
 
 
 def test_the_cores_limit_error_is_this_packages_with_the_same_message(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    def near_duplicates(texts: list[str], threshold: float) -> Any:
+    def near_duplicates(texts: list[str], threshold: float, **_: object) -> Any:
         raise _CoreLimitError("more than MAX_PAIRS (20000000) near-duplicate pairs")
 
     _use(monkeypatch, near_duplicates=near_duplicates, NearDedupLimitError=_CoreLimitError)
@@ -321,7 +321,7 @@ def test_the_real_cores_limit_error_is_this_packages_with_the_same_words(
 def test_an_error_of_the_core_that_is_not_its_limit_is_not_turned_into_one(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    def near_duplicates(texts: list[str], threshold: float) -> Any:
+    def near_duplicates(texts: list[str], threshold: float, **_: object) -> Any:
         raise RuntimeError("something else")
 
     _use(monkeypatch, near_duplicates=near_duplicates, NearDedupLimitError=_CoreLimitError)
@@ -329,25 +329,26 @@ def test_an_error_of_the_core_that_is_not_its_limit_is_not_turned_into_one(
         compute_near_duplicates([{"t": "a"}])
 
 
-def test_the_pairs_are_built_from_the_cores_tuples_one_at_a_time(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """The result replaces the core's tuples in the list the core returned, so the two never
-    exist side by side (see the module docstring of `near_dedup`): same list object out, with
-    the pairs the tuples described, the one float object per similarity the core shares kept."""
+def test_the_list_the_core_built_is_the_results_own(monkeypatch: pytest.MonkeyPatch) -> None:
+    """No second list and nothing to swap: the core is handed the pair class, and what it
+    returns is the result, with the one float object per similarity it shares kept."""
     similarity = 0.75
-    found: list[Any] = [(0, 1, similarity), (0, 2, similarity), (1, 2, 0.5)]
-    handed = found
+    found: list[Any] = []
 
-    _use(monkeypatch, near_duplicates=lambda texts, threshold: ([1, 2], found))
+    def near_duplicates(
+        texts: list[str], threshold: float, *, pair: Callable[[int, int, float], object]
+    ) -> tuple[list[int], list[object]]:
+        found.extend([pair(0, 1, similarity), pair(0, 2, similarity), pair(1, 2, 0.5)])
+        return [1, 2], found
+
+    _use(monkeypatch, near_duplicates=near_duplicates)
     result = compute_near_duplicates([{"t": "a"}] * 3, 0.5)
-    assert result.pairs is handed
+    assert result.pairs is found
     assert result.pairs == [
         NearDuplicatePair(0, 1, 0.75),
         NearDuplicatePair(0, 2, 0.75),
         NearDuplicatePair(1, 2, 0.5),
     ]
-    assert all(type(pair) is NearDuplicatePair for pair in result.pairs)
     assert result.pairs[0].similarity is result.pairs[1].similarity
     assert result.duplicate_indices == [1, 2] and result.kept_count == 1
 
@@ -357,7 +358,9 @@ def test_compute_near_duplicates_never_hands_the_core_a_lone_surrogate(
 ) -> None:
     seen: list[list[str]] = []
 
-    def near_duplicates(texts: list[str], threshold: float) -> tuple[list[int], list[Any]]:
+    def near_duplicates(
+        texts: list[str], threshold: float, **_: object
+    ) -> tuple[list[int], list[Any]]:
         seen.append(texts)
         return [], []
 
@@ -386,7 +389,7 @@ def test_a_threshold_that_is_not_a_float_or_an_int_runs_the_python(
 ) -> None:
     calls: list[object] = []
 
-    def near_duplicates(texts: list[str], value: float) -> tuple[list[int], list[Any]]:
+    def near_duplicates(texts: list[str], value: float, **_: object) -> tuple[list[int], list[Any]]:
         calls.append(value)
         return [], []
 
@@ -404,7 +407,7 @@ def test_a_float_or_an_int_threshold_goes_to_the_core(
 ) -> None:
     calls: list[object] = []
 
-    def near_duplicates(texts: list[str], value: float) -> tuple[list[int], list[Any]]:
+    def near_duplicates(texts: list[str], value: float, **_: object) -> tuple[list[int], list[Any]]:
         calls.append(value)
         return [], []
 

@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/). Releases
 before 0.4.0 are described in `README.md`.
 
+## [Unreleased]
+
+### Changed
+
+- **The compiled core builds the near-duplicate pairs itself.** `compute_near_duplicates` hands
+  it `NearDuplicatePair`, so no 3-tuple is made per pair and then swapped for one; on CPython
+  3.14 that left the compiled path's peak memory above the Python path's. The result is
+  unchanged: the same pairs, in the same order, with the same similarities.
+- The binding contract required of the core (`CORE_API`) is 3. An installed core with another
+  number is not used, and the Python runs.
+
 ## [0.7.0] - 2026-11-17
 
 ### Fixed
