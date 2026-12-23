@@ -153,7 +153,7 @@ package's Python runs, without a message. A pip user who names a newer target wi
 no native wheel and takes the stub.
 
 **The pin is exact, by design.** This package requires `dagnam-core==<one version>`
-(0.2.0 for 0.7.0): a core release can change a result without changing its binding
+(0.3.0 for 0.7.1): a core release can change a result without changing its binding
 contract, so the contract must match the core's behaviour exactly, and every core release is
 a release of this package. The core is used only when its binding contract (`CORE_API`) is the
 one this release was written against, its character tables cover the interpreter,

@@ -1,6 +1,6 @@
 [project]
 name = "dagnam-contracts"
-version = "0.7.0"
+version = "0.7.1"
 description = "Canonical component/parameter validation contract for Dagnam.AI — schema plus a plain-Python interpreter, with a compiled core for speed."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -26,12 +26,12 @@ classifiers = [
 # can change a result without changing its binding contract, so every core release is a
 # release of this package. The Pydantic registry stays in `registry/` as an authoring format
 # and is never packaged.
-dependencies = ["dagnam-core==0.2.0"]
+dependencies = ["dagnam-core==0.3.0"]
 
 [project.optional-dependencies]
 # Kept as an alias of the default so `dagnam-contracts[fast]`, which 0.6.0 documented, keeps
 # installing. The same pin; nothing more.
-fast = ["dagnam-core==0.2.0"]
+fast = ["dagnam-core==0.3.0"]
 
 [project.urls]
 Homepage = "https://github.com/Dagnam-AI/dag-contracts"
@@ -39,7 +39,7 @@ Source = "https://github.com/Dagnam-AI/dag-contracts"
 
 [dependency-groups]
 dev = [
-    "dagnam-core==0.2.0",
+    "dagnam-core==0.3.0",
     "hypothesis",
     "poethepoet>=0.46.0",
     "pyright",
