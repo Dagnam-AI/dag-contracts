@@ -112,7 +112,7 @@ wheels = [
 
 [[package]]
 name = "dagnam-contracts"
-version = "0.7.0"
+version = "0.7.1"
 source = { editable = "." }
 dependencies = [
     { name = "dagnam-core" },
@@ -136,14 +136,14 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "dagnam-core", specifier = "==0.2.0" },
-    { name = "dagnam-core", marker = "extra == 'fast'", specifier = "==0.2.0" },
+    { name = "dagnam-core", specifier = "==0.3.0" },
+    { name = "dagnam-core", marker = "extra == 'fast'", specifier = "==0.3.0" },
 ]
 provides-extras = ["fast"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "dagnam-core", specifier = "==0.2.0" },
+    { name = "dagnam-core", specifier = "==0.3.0" },
     { name = "hypothesis" },
     { name = "poethepoet", specifier = ">=0.46.0" },
     { name = "pyright" },
@@ -154,25 +154,25 @@ dev = [
 
 [[package]]
 name = "dagnam-core"
-version = "0.2.0"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/66/ec/68b07153c710be42eca03a1e081e2712e3702b5814561ced98de78a82c60/dagnam_core-0.2.0.tar.gz", hash = "sha256:44f8ed7a4de60d69832468769618610704fdf0ff90dffa06586c8d4e7b7a4981", size = 133891, upload-time = "2026-11-17T21:04:05.391Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/98/54/b80fcb25efbd1891015d491c21d99f83f2d322a571b5535933ffbf2c9850/dagnam_core-0.3.0.tar.gz", hash = "sha256:c560a8fbda9c89b061ee6794bd320e6a48a1eed805d0153e3d9fd7954c1b69c7", size = 146520, upload-time = "2026-12-24T11:41:39.42Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fe/85/1cca2f071e7a701077a4326e9b18ffab5b8e8941f9ac3b4b588022498693/dagnam_core-0.2.0-cp312-abi3-macosx_10_12_x86_64.whl", hash = "sha256:ea41c08112e374ef1c662f7d0b553bfedb570449bcb63cbcfa244bdd3819e9a8", size = 729174, upload-time = "2026-11-17T21:03:42.471Z" },
-    { url = "https://files.pythonhosted.org/packages/cf/c7/74b6807b830278d7e58ff3d77933b9a924501303548d66bd6b4f2a9f88d9/dagnam_core-0.2.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:1a1153815ce66565a614417fb325913fbb2e5a5c02d94022914a14c0bcd3af81", size = 671864, upload-time = "2026-11-17T21:03:44.038Z" },
-    { url = "https://files.pythonhosted.org/packages/50/7a/a1ba015089aa8c7c067dd31226328b787406850a5bd9c18688f2a51439b9/dagnam_core-0.2.0-cp312-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:aae3e6c51076fb1af7304c7db1a7f7a96b69b27719823327fe99f5578d132e6a", size = 715299, upload-time = "2026-11-17T21:03:45.325Z" },
-    { url = "https://files.pythonhosted.org/packages/2b/5b/442301f1c47ad149cd22d4af02df991c12f065c31a191706af2c584c72b4/dagnam_core-0.2.0-cp312-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:017291c26d38382ffc505cabdaa216c7690a49b32e71530485630c3ed339fc0f", size = 770137, upload-time = "2026-11-17T21:03:46.876Z" },
-    { url = "https://files.pythonhosted.org/packages/b2/72/f4a190e9b8e071d8c0741481019846468dcb7515409a2c75eee3a495f407/dagnam_core-0.2.0-cp312-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:dc9509be137cf62e23d82e9590f3143e7caa0cde5e36d91e5183c637e8fd2a2b", size = 893823, upload-time = "2026-11-17T21:03:48.384Z" },
-    { url = "https://files.pythonhosted.org/packages/24/1f/388c0714b92d6e269423b602fd6b8d97eaa84d483d759011b35362ad1aec/dagnam_core-0.2.0-cp312-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:22a274c784f233611a9dc6f0f530a5c6e1774608924d2466f0590a99033f9139", size = 986821, upload-time = "2026-11-17T21:03:49.939Z" },
-    { url = "https://files.pythonhosted.org/packages/34/70/ad2326eef8f10671851124b62af06b3cf334e246a910211cedd872a4fd12/dagnam_core-0.2.0-cp312-abi3-win_amd64.whl", hash = "sha256:a6950f2c1f868d02207164b571ef9f9ff3018477881f76cce67042150c0114f0", size = 694150, upload-time = "2026-11-17T21:03:51.185Z" },
-    { url = "https://files.pythonhosted.org/packages/df/d8/cc4cbd3fbc6c4763acbba226724c400b708de3b18204d1ab2aae39fa2201/dagnam_core-0.2.0-cp314-cp314t-macosx_10_12_x86_64.whl", hash = "sha256:44c9c64e7692b61cd6fb66d777dc9d9269346d866034954ff6512a9615eac687", size = 727155, upload-time = "2026-11-17T21:03:52.583Z" },
-    { url = "https://files.pythonhosted.org/packages/d2/22/307f46e32411b0f306c12fdc59786be8538a386dc9aac54ab45591ea84df/dagnam_core-0.2.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:b2178177ffd45c2cfb9e04a1901b020be0f4be7c9bb10b54fbce19738ac02b27", size = 670661, upload-time = "2026-11-17T21:03:53.978Z" },
-    { url = "https://files.pythonhosted.org/packages/93/c7/fa71a5f494e55fae5f18ae05185c02b4f493d83a1717a6181790f93979eb/dagnam_core-0.2.0-cp314-cp314t-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:823568a8ba99d43b3ccf0ef4cd32a8707e821a64c7a20374cbe4c190034ccca9", size = 714473, upload-time = "2026-11-17T21:03:55.232Z" },
-    { url = "https://files.pythonhosted.org/packages/57/96/6ca30605f9d086cf3adb0770fa13117e680d4bbea8b72788c758f7dd4072/dagnam_core-0.2.0-cp314-cp314t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:0d59efc077ced6ba1e03930509ce188b17c19104c09d1a1e75aacb56bee6138e", size = 768920, upload-time = "2026-11-17T21:03:56.605Z" },
-    { url = "https://files.pythonhosted.org/packages/64/66/d58ff937b39edfb1c8af9a6a5c5156a04e95f6a6c4d955e03fc8b4cd32e4/dagnam_core-0.2.0-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:84c04807903547128bddf341ce5a27041f7fdaaf8bc9e2ea7be9311f79eb17ac", size = 893013, upload-time = "2026-11-17T21:03:58.165Z" },
-    { url = "https://files.pythonhosted.org/packages/ec/21/7e282de18270e7d0a6119d64a8e633bf78e8ad36ee632caa6e4660b721ce/dagnam_core-0.2.0-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:2be7ad6ab22ee4ed0551d5a2c80451308d082acd323029e5bb4d08e2ff82e5d9", size = 985624, upload-time = "2026-11-17T21:03:59.724Z" },
-    { url = "https://files.pythonhosted.org/packages/1b/e0/0151ff840c02d20e25f40b6448fb38de8c04eece0bfe56d7a01f92f3f198/dagnam_core-0.2.0-cp314-cp314t-win_amd64.whl", hash = "sha256:cdb8c0c544b74de173b47caada6d9a14dbeef02a5ff152a39d6072b331361596", size = 692434, upload-time = "2026-11-17T21:04:01.262Z" },
-    { url = "https://files.pythonhosted.org/packages/56/1f/222eefa68b7b566199b50ffddfd95b0bb0087345e72499121433e2b36bb6/dagnam_core-0.2.0-py3-none-any.whl", hash = "sha256:3b2d90e82180677ecad0bce4baf03cc7d596dca8eccc7a0f58c20a0eb1f9851f", size = 13820, upload-time = "2026-11-17T21:04:02.674Z" },
+    { url = "https://files.pythonhosted.org/packages/9d/a4/d91c1f39db6ec85881fb772a18d673a5c18a7b94567e1e17f4bd6d42c0f5/dagnam_core-0.3.0-cp312-abi3-macosx_10_12_x86_64.whl", hash = "sha256:71203db04f0a1c6bf6078063f4013ef2e958df6799777b10386df3007b2f069f", size = 759020, upload-time = "2026-12-24T11:41:21.312Z" },
+    { url = "https://files.pythonhosted.org/packages/27/40/bb1ba841db0b444691219e391f93093e2e03a235f6e2eebcdfe090470452/dagnam_core-0.3.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:f38dc1eab095e3aa6edd386922831eb31060ec2554cfecd430752553d85a65f5", size = 692955, upload-time = "2026-12-24T11:41:22.49Z" },
+    { url = "https://files.pythonhosted.org/packages/2d/89/d9a81a6e86a8db99459895c67064f7d4f23cd38f8368941d2670e728e67d/dagnam_core-0.3.0-cp312-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:b8bb07edbba3911dcdae979a59d984bd000fa61fccfb8dd022ec385144f32e00", size = 741946, upload-time = "2026-12-24T11:41:23.842Z" },
+    { url = "https://files.pythonhosted.org/packages/fa/0b/3de9ec9794df665423a58761cb440db01e2b6c8a86c795703a610d1cd69c/dagnam_core-0.3.0-cp312-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:a3c53d002dc9ea225c7d9fbe4bb763836511716b85516158450cf426312fb5d6", size = 798323, upload-time = "2026-12-24T11:41:25.186Z" },
+    { url = "https://files.pythonhosted.org/packages/45/10/80a59f9dedb174a7e582d7371c271f913f90e56c09908c2d5c48a412e415/dagnam_core-0.3.0-cp312-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:2c1e885455bd1c91f9450540c97866b8ca2cb503fad146fa88bb51f17523baab", size = 918931, upload-time = "2026-12-24T11:41:26.536Z" },
+    { url = "https://files.pythonhosted.org/packages/d5/83/4465e29796d89f608a2d18da211453217b566deae122a99912baa661901e/dagnam_core-0.3.0-cp312-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:d65c3dbf379c47d039583b6c47b5e7b27061a2adc9b4e6a128f5b4db8a83245d", size = 1014908, upload-time = "2026-12-24T11:41:27.732Z" },
+    { url = "https://files.pythonhosted.org/packages/ed/0c/2d03502bdad101ab5c0e26a37ed9f37f28353788d70db0422db917e589c0/dagnam_core-0.3.0-cp312-abi3-win_amd64.whl", hash = "sha256:8d1ce8b517b258691081e6ff8abc1883c1ec831512f7ca03c031fc7196896a12", size = 723580, upload-time = "2026-12-24T11:41:29.149Z" },
+    { url = "https://files.pythonhosted.org/packages/97/6a/928d45ea12922409885618d5c77d34a3527983101696649a3c2362157847/dagnam_core-0.3.0-cp314-cp314t-macosx_10_12_x86_64.whl", hash = "sha256:cb798b7234a4afa6dc9ab1772b4072a9086a5abbebed7202d2b1f4d8980db3fc", size = 758065, upload-time = "2026-12-24T11:41:30.322Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/ea/76ebceb611cb2402d8dfdb247825bbc6bda8dda76341668c2e492cd5d5da/dagnam_core-0.3.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:d843ef8dcb15b670b7159f7f2e9e8cd51fd60cbd5c4046abaaabc7b9b6680184", size = 692048, upload-time = "2026-12-24T11:41:31.476Z" },
+    { url = "https://files.pythonhosted.org/packages/aa/a1/4cd67850a622d031192bf178c4af0222cd77c74460ad0b442d964b84f59e/dagnam_core-0.3.0-cp314-cp314t-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:6ffd35254ad3f8df2ff6a519249349cbf03692a44ad4472059cd70f5540855a6", size = 741046, upload-time = "2026-12-24T11:41:32.619Z" },
+    { url = "https://files.pythonhosted.org/packages/ac/48/b424e15fc6f5914faf0123931e42ee3bfc1af9b90b996b186803e3c1e893/dagnam_core-0.3.0-cp314-cp314t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:03c49e08116c653fa4a54963c1943bac917c5e32127ff2a36346327ba2556e12", size = 797808, upload-time = "2026-12-24T11:41:33.769Z" },
+    { url = "https://files.pythonhosted.org/packages/06/6f/0d4592de78fc8c6fe354b3dd813f14f4bd796d1c59f001ffd365a60cc7a9/dagnam_core-0.3.0-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:daeb2d70668b2615bea520028d100c4257a568a455e5a797bc8deac6fff4bc1b", size = 918482, upload-time = "2026-12-24T11:41:35.101Z" },
+    { url = "https://files.pythonhosted.org/packages/25/08/9341b64e08e2bc4356daa93783fc3559a79b7bf603b76793723065c5c07e/dagnam_core-0.3.0-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:33e0f02f2f3773d8163c6a9b42658bcff5d68b7f6c5a4a2ff78e2806515f141e", size = 1014706, upload-time = "2026-12-24T11:41:36.255Z" },
+    { url = "https://files.pythonhosted.org/packages/17/2b/6f69512030400c1d1cbcb685ef016c0d80bfb679348e6cb08304becab9d5/dagnam_core-0.3.0-cp314-cp314t-win_amd64.whl", hash = "sha256:46f45ae6b135f707ac34d24e9994994a82d2e73eaf03d25b356daeedcfb81b73", size = 721890, upload-time = "2026-12-24T11:41:37.367Z" },
+    { url = "https://files.pythonhosted.org/packages/8c/44/41ce0bfb7c37ed829da0b005308816f1f2c2e3677ad43d6a37442ce31e04/dagnam_core-0.3.0-py3-none-any.whl", hash = "sha256:6f5b552493764c2f5539c8e51046e4735ffe2984791d0abd014ddee36cd8e1a7", size = 14245, upload-time = "2026-12-24T11:41:38.494Z" },
 ]
 
 [[package]]

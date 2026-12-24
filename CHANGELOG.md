@@ -10,6 +10,8 @@ before 0.4.0 are described in `README.md`.
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-24
+
 ### Changed
 
 - **The compiled core builds the near-duplicate pairs itself.** `compute_near_duplicates` hands
