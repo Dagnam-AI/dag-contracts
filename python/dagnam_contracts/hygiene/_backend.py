@@ -27,7 +27,7 @@ from typing import Any, Literal
 
 from dagnam_contracts.hygiene import _limits
 
-CORE_API = 2
+CORE_API = 3
 """The binding contract this release was written against."""
 
 _FUNCTIONS = ("findings", "minhash_signature", "near_duplicates")

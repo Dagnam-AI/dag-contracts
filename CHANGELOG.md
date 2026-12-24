@@ -8,6 +8,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/). Releases
 before 0.4.0 are described in `README.md`.
 
+## [Unreleased]
+
+## [0.7.1] - 2026-12-24
+
+### Changed
+
+- **The compiled core builds the near-duplicate pairs itself.** `compute_near_duplicates` hands
+  it `NearDuplicatePair`, so no 3-tuple is made per pair and then swapped for one; on CPython
+  3.14 that left the compiled path's peak memory above the Python path's. The result is
+  unchanged: the same pairs, in the same order, with the same similarities.
+- The package requires `dagnam-core==0.3.0`, the first core with that binding contract
+  (`CORE_API` 3), in place of 0.2.0. An installed core with another
+  number is not used, and the Python runs.
+
 ## [0.7.0] - 2026-11-17
 
 ### Fixed

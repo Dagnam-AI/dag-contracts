@@ -153,7 +153,7 @@ package's Python runs, without a message. A pip user who names a newer target wi
 no native wheel and takes the stub.
 
 **The pin is exact, by design.** This package requires `dagnam-core==<one version>`
-(0.2.0 for 0.7.0): a core release can change a result without changing its binding
+(0.3.0 for 0.7.1): a core release can change a result without changing its binding
 contract, so the contract must match the core's behaviour exactly, and every core release is
 a release of this package. The core is used only when its binding contract (`CORE_API`) is the
 one this release was written against, its character tables cover the interpreter,
@@ -185,14 +185,16 @@ Python path, and by the core before it allocates, which raises the same
 `NearDedupLimitError` with the same message. A dataset in which a very large
 share of the rows is one repeated text should go through `compute_exact_duplicates` first.
 
-The compiled path's memory, measured (peak resident set of a fresh process, MB, compiled
-against Python): 3,000 identical texts 365 against 381 on CPython 3.12 and 437 against 383
-on 3.14; exactly `MAX_PAIRS` pairs 1,492 against 1,539 on 3.12 and 1,814 against 1,542 on
-3.14. It is at or below the Python path on 3.12 and 3.13 and about 14% and 18% above it on
-3.14, because the core returns each pair as a 3-tuple (72 bytes on 3.14 against 56 for a
-`NearDuplicatePair`). The worst case stays under the bound of about 2 GiB; a compact result
-type is planned in `dagnam-core`. The compiled path is the faster one (about 1.3 s against
-19 s at 3,000 identical texts), and `DAGNAM_CONTRACTS_PURE=1` selects the reference.
+The compiled path's memory, measured with `dagnam-core` 0.2.0 (peak resident set of a fresh
+process, MB, compiled against Python): 3,000 identical texts 365 against 381 on CPython 3.12
+and 437 against 383 on 3.14; exactly `MAX_PAIRS` pairs 1,492 against 1,539 on 3.12 and 1,814
+against 1,542 on 3.14. It was at or below the Python path on 3.12 and 3.13 and about 14% and
+18% above it on 3.14, because that core returned each pair as a 3-tuple (72 bytes on 3.14
+against 56 for a `NearDuplicatePair`). A core of `CORE_API` 3 builds each `NearDuplicatePair`
+itself and makes no tuple; these figures are from before that and have not been measured
+again. The worst case stays under the bound of about 2 GiB. The compiled path is the faster
+one (about 1.3 s against 19 s at 3,000 identical texts), and `DAGNAM_CONTRACTS_PURE=1`
+selects the reference.
 
 ## Versioning
 

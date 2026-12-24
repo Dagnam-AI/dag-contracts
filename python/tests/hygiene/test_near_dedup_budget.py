@@ -194,7 +194,9 @@ class TestTheComparisons:
         """The comparisons are the Python walk's: a core reports the pairs it found, and
         `dagnam-core` 0.2.0 is where it learns the limit (see the CHANGELOG)."""
         monkeypatch.setattr(near_dedup, "MAX_COMPARISONS", 1)
-        core = SimpleNamespace(near_duplicates=lambda texts, threshold: ([1], [(0, 1, 1.0)]))
+        core = SimpleNamespace(
+            near_duplicates=lambda texts, threshold, pair: ([1], [pair(0, 1, 1.0)])
+        )
         monkeypatch.setattr(_backend, "active", lambda: core)
 
         assert compute_near_duplicates(_rows("a b c", "a b c")).duplicate_indices == [1]
