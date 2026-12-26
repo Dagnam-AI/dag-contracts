@@ -47,7 +47,7 @@ describe("serving rates", () => {
     );
     // An A10G on Modal, the machine that serves; it priced a T4 at 1.95.
     expect(SERVING_RATES.rates["gpu-small-llm"].usd_per_m_output_tokens).toBe(
-      4.08,
+      5.81,
     );
     for (const row of Object.values(SERVING_RATES.rates)) {
       expect(row.basis).toBe("estimated");

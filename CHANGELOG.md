@@ -10,6 +10,16 @@ before 0.4.0 are described in `README.md`.
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-26
+
+### Changed
+
+- **`gpu-small-llm` goes from 4.08 to 5.81 USD per million output tokens.** The
+  A10G hour is priced at $1.57 where it was $1.1016; the throughput and
+  utilization assumptions are unchanged:
+  `1.57 / (300 * 3600 * 0.25) * 1e6 = 5.815`, published as 5.81. Both packages'
+  `serving-rates.json` stay byte-identical.
+
 ## [0.7.1] - 2026-12-24
 
 ### Changed
