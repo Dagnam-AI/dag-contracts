@@ -1,23 +1,24 @@
 """What a student costs to serve, at the platform's rate card.
 
 The rates are ``basis: "estimated"`` and stay labelled that way in every report
-until billing exists; measured latency is reported beside them. They come from
-the deployment cost planner's instance-hour prices, as
+until billing exists; measured latency is reported beside them. Each is
 ``hourly_rate / (throughput_per_second * 3600 * utilization) * unit``:
 
-- ``cpu-classifier``: a t3.medium at $0.0416/h serving a small encoder
-  classifier at 20 requests/s sustained with 25% average utilization —
+- ``cpu-classifier``: a t3.medium at $0.0416/h (the deployment cost planner's
+  instance-hour price) serving a small encoder classifier at 20 requests/s
+  sustained with 25% average utilization —
   ``0.0416 / (20 * 3600 * 0.25) * 1000 = 0.00231`` USD per 1k requests.
-- ``gpu-small-llm``: one NVIDIA A10G on Modal -- the accelerator the platform's
-  vLLM deployments are rendered with and were confirmed live on -- with the GPU
-  hour priced at $1.57, serving a <=3B-parameter model at 300 output tokens/s
-  aggregate with batching and 25% average utilization —
-  ``1.57 / (300 * 3600 * 0.25) * 1e6 = 5.815``, published as 5.81 USD per million
+- ``gpu-small-llm``: one NVIDIA A10G -- the accelerator the platform's vLLM
+  deployments are rendered with and were confirmed live on -- at the platform's
+  serving rate of $1.57/h, which covers the container's CPU and memory, serving a
+  <=3B-parameter model at 300 output tokens/s aggregate with batching and 25%
+  average utilization —
+  ``1.57 / (300 * 3600 * 0.25) * 1e6 = 5.8148``, published as 5.81 USD per million
   output tokens.
   It priced a g4dn.xlarge T4 at $0.526/h (1.95) until 0.4.0, a machine the
   platform never served on, so every GPU student looked about half as dear as
-  it is. Not included, and still understating it: the container's CPU and
-  memory (billed by Modal on top), prefill tokens, and an always-on replica.
+  it is. Not included, and still understating it: prefill tokens and an
+  always-on replica.
 """
 
 from __future__ import annotations

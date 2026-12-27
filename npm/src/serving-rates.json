@@ -1,6 +1,6 @@
 {
   "basis": "estimated",
-  "note": "Serving rates for the two student kinds, derived from instance-hour prices (USD per hour: t3.medium 0.0416 from the platform's deployment cost planner; one NVIDIA A10G on Modal 1.57). Labelled 'estimated' in every report until billing exists; measured latency is reported beside them. Formula: hourly_rate / (throughput_per_second * 3600 * utilization) * unit.",
+  "note": "Serving rates for the two student kinds, derived from hourly prices (USD per hour: t3.medium 0.0416 from the platform's deployment cost planner; the platform's serving rate for one NVIDIA A10G 1.57). Labelled 'estimated' in every report until billing exists; measured latency is reported beside them. Formula: hourly_rate / (throughput_per_second * 3600 * utilization) * unit.",
   "rates": {
     "cpu-classifier": {
       "usd_per_1k_requests": 0.0023,
@@ -10,7 +10,7 @@
     "gpu-small-llm": {
       "usd_per_m_output_tokens": 5.81,
       "basis": "estimated",
-      "assumptions": "one NVIDIA A10G on Modal (the accelerator the platform serves vLLM students on) at $1.57/h serving a <=3B-parameter model at 300 output tokens/s aggregate with batching and 25% average utilization: 1.57 / (300 * 3600 * 0.25) * 1e6 = 5.815, published as 5.81. Excludes the container's CPU and memory, prefill tokens and an always-on replica."
+      "assumptions": "one NVIDIA A10G (the accelerator the platform serves vLLM students on) at the platform's serving rate of $1.57/h, which covers the container's CPU and memory, serving a <=3B-parameter model at 300 output tokens/s aggregate with batching and 25% average utilization: 1.57 / (300 * 3600 * 0.25) * 1e6 = 5.8148, published as 5.81. Excludes prefill tokens and an always-on replica."
     }
   }
 }

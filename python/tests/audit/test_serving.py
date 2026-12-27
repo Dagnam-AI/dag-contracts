@@ -53,11 +53,15 @@ def test_the_shipped_card_carries_the_rates_the_formulas_use() -> None:
 def test_the_gpu_rate_prices_the_machine_that_serves() -> None:
     """The rate priced a T4 (g4dn.xlarge) while Modal serves on an A10G.
 
-    The GPU hour is priced at $1.57; the throughput and utilization
-    assumptions are unchanged: 1.57 / (300 * 3600 * 0.25) * 1e6.
+    The $1.57 GPU hour is the platform's serving rate, not the provider's price,
+    and it covers the container's CPU and memory; the card must say so.
     """
-    row = load_serving_rates()["rates"]["gpu-small-llm"]
+    card = load_serving_rates()
+    row = card["rates"]["gpu-small-llm"]
+    assert "Modal" not in card["note"] + row["assumptions"]
+    assert "platform's serving rate of $1.57/h" in row["assumptions"]
+    assert "which covers the container's CPU and memory" in row["assumptions"]
+    assert "Excludes prefill tokens and an always-on replica." in row["assumptions"]
     assert "A10G" in row["assumptions"]
     assert "T4" not in row["assumptions"]
-    assert "$1.57/h" in row["assumptions"]
     assert 1.57 / (300 * 3600 * 0.25) * 1e6 == pytest.approx(5.81, abs=0.005)
