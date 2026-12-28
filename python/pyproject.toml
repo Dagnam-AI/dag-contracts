@@ -1,6 +1,6 @@
 [project]
 name = "dagnam-contracts"
-version = "0.7.1"
+version = "0.7.2"
 description = "Canonical component/parameter validation contract for Dagnam.AI — schema plus a plain-Python interpreter, with a compiled core for speed."
 readme = "README.md"
 requires-python = ">=3.12"
