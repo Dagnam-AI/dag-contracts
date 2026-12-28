@@ -19,8 +19,8 @@
  * - A 400-digit `v` or `norm_v` becomes Infinity and is reported as `EnvelopeError`, not
  *   `UnsupportedEnvelopeVersion`.
  * - A text line nested ~1000+ levels deep is accepted (JSON.parse and the walker are iterative),
- *   where Python rejects it with a RecursionError reported as "not JSON". Re-encoding an absurdly
- *   deep body still raises `EnvelopeError`.
+ *   where Python rejects it with a RecursionError reported as "not JSON". Re-encoding such a body
+ *   raises `EnvelopeError` only past the line cap or the engine's stack limit, if it has one.
  * - Integers inside `request`/`response` are not range-checked (the raw body is kept as sent), so
  *   one above 2**53 loses precision on re-encode.
  */

@@ -298,6 +298,17 @@ describe("encode refuses what JSON cannot carry", () => {
     expect(() => encodeEnvelope({ ...env(), request: deep })).toThrow(EnvelopeError);
   });
 
+  it("reports a failure of JSON.stringify itself as an EnvelopeError", () => {
+    // The walk reads enumerable entries only, so this passes it and throws inside JSON.stringify,
+    // as a RangeError does there for a text past the engine's maximum string length.
+    const request = Object.defineProperty({}, "toJSON", {
+      value: () => {
+        throw new RangeError("Invalid string length");
+      },
+    }) as Record<string, unknown>;
+    expect(() => encodeEnvelope({ ...env(), request })).toThrow("cannot be encoded as JSON");
+  });
+
   it("walks deeply nested parsed JSON without recursing", () => {
     const text = `{"a":${"[".repeat(5000)}${"]".repeat(5000)}}`;
     const request = JSON.parse(text) as Record<string, unknown>;
